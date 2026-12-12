@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plagiarism Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+
+function checkPlagiarism()
+{
+    let text1 =
+    document.getElementById("doc1")
+    .value
+    .toLowerCase();
+
+    let text2 =
+    document.getElementById("doc2")
+    .value
+    .toLowerCase();
+
+    let words1 = text1.split(" ");
+    let words2 = text2.split(" ");
+
+    let common = 0;
+
+    for(let i=0;i<words1.length;i++)
+    {
+        if(words2.includes(words1[i]))
+        {
+            common++;
+        }
+    }
+
+    let similarity =
+    (common / words1.length) * 100;
+
+    document.getElementById("result")
+    .innerHTML =
+    "Similarity: " +
+    similarity.toFixed(0) +
+    "%";
+}
+
+</script>
+<body>
+
+<div class="container">
+
+    <h1>Plagiarism Checker</h1>
+
+    <div class="box">
+
+        <label>Document 1</label>
+        <textarea id="doc1"
+placeholder="Paste first document here"></textarea>
+
+        <label>Document 2</label>
+        <textarea id="doc2"
+placeholder="Paste second document here"></textarea>    
+      <button onclick="checkPlagiarism()">
+Check Plagiarism
+</button>
+<div class="result" id="result">
+Similarity: 0%
+</div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
