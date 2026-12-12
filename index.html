@@ -17,12 +17,29 @@ function checkPlagiarism()
     document.getElementById("doc2")
     .value
     .toLowerCase();
-
-    let words1 = text1.split(" ");
-    let words2 = text2.split(" ");
-
+    let ignoreWords = [
+"name",
+"subject",
+"course",
+"section",
+"teacher",
+"instructor",
+"student",
+"department",
+"university",
+"lab",
+"report",
+"title"
+];
+let words1 = text1
+.trim()
+.split(/\s+/)
+.filter(word => !ignoreWords.includes(word));
+let words2 = text2
+.trim()
+.split(/\s+/)
+.filter(word => !ignoreWords.includes(word));
     let common = 0;
-
     for(let i=0;i<words1.length;i++)
     {
         if(words2.includes(words1[i]))
@@ -30,10 +47,8 @@ function checkPlagiarism()
             common++;
         }
     }
-
-    let similarity =
-    (common / words1.length) * 100;
-
+let similarity =
+(common / Math.max(words1.length , 1)) * 100;
     document.getElementById("result")
     .innerHTML =
     "Similarity: " +
@@ -42,6 +57,7 @@ function checkPlagiarism()
 }
 
 </script>
+
 <body>
 
 <div class="container">
@@ -51,9 +67,12 @@ function checkPlagiarism()
     <div class="box">
 
         <label>Document 1</label>
+        <label>Select File 1</label>
+<input type="file" id="file1">
         <textarea id="doc1"
 placeholder="Paste first document here"></textarea>
-
+<label>Select File 2</label>
+<input type="file" id="file2">
         <label>Document 2</label>
         <textarea id="doc2"
 placeholder="Paste second document here"></textarea>    
@@ -67,6 +86,36 @@ Similarity: 0%
     </div>
 
 </div>
+<script>
 
+document.getElementById("file1").addEventListener("change", function(event)
+{
+    let file = event.target.files[0];
+
+    let reader = new FileReader();
+
+    reader.onload = function(e)
+    {
+        document.getElementById("doc1").value = e.target.result;
+    };
+
+    reader.readAsText(file);
+});
+
+document.getElementById("file2").addEventListener("change", function(event)
+{
+    let file = event.target.files[0];
+
+    let reader = new FileReader();
+
+    reader.onload = function(e)
+    {
+        document.getElementById("doc2").value = e.target.result;
+    };
+
+    reader.readAsText(file);
+});
+
+</script>
 </body>
 </html>

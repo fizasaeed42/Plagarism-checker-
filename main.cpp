@@ -155,6 +155,7 @@ else
     cout << "Document 2:" << endl;
     doc2.displayText();
 cout << endl;
+
 cout << "Words in Document 1: "<< doc1.wordCount() << endl;
 cout << "Words in Document 2: "<< doc2.wordCount() << endl;
   vector<string> words1 = doc1.getWords();
