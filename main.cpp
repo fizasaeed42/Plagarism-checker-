@@ -3,6 +3,7 @@
 #include <fstream>
 #include <sstream>
 #include <vector>
+#include <set>
 using namespace std;
 template <typename T>
 T maximum(T a, T b)
@@ -51,10 +52,14 @@ void loadFile(string filename)
     {
         throw "File not found!";
     }
+string line;
+text = "";
 
-    getline(file, text);
-
-    file.close();
+while(getline(file, line))
+{
+    text += line + " ";
+}
+ file.close();
 }
 string getText()
 {
@@ -161,6 +166,7 @@ cout << "Words in Document 2: "<< doc2.wordCount() << endl;
   vector<string> words1 = doc1.getWords();
 vector<string> words2 = doc2.getWords();
 int common = 0;
+set<string> commonWords;
 for(int i = 0; i < words1.size(); i++)
 {
     for(int j = 0; j < words2.size(); j++)
@@ -168,6 +174,7 @@ for(int i = 0; i < words1.size(); i++)
         if(words1[i] == words2[j])
         {
             common++;
+            commonWords.insert(words1[i]);
             break;
         }
     }
@@ -175,7 +182,6 @@ for(int i = 0; i < words1.size(); i++)
 cout << endl;
 cout << "Common Words: " << common << endl;
 double similarity;
-
 similarity =
 checker.checkSimilarity(
 common,
@@ -187,7 +193,18 @@ cout << "Similarity: "
      ofstream resultFile("result.txt");
 resultFile << "Similarity: "
            << similarity
-           << "%";
+           << "%" << endl << endl;
+resultFile << "Matched Words:" << endl;
+for(auto word : commonWords)
+{
+    resultFile << word << endl;
+}
+         cout << "\nMatched Words:\n";
+
+for(auto word : commonWords)
+{
+    cout << word << endl;
+}
 resultFile.close();
      cout << "Maximum Word Count: "
      << maximum(
@@ -204,7 +221,5 @@ catch(const char* msg)
 {
     cout << msg << endl;
 }
-
-
  return 0;
 }

@@ -17,7 +17,7 @@ function checkPlagiarism()
     document.getElementById("doc2")
     .value
     .toLowerCase();
-    let ignoreWords = [
+let ignoreWords = [
 "name",
 "subject",
 "course",
@@ -29,7 +29,40 @@ function checkPlagiarism()
 "university",
 "lab",
 "report",
-"title"
+"title",
+
+"is",
+"of",
+"and",
+"to",
+"the",
+"this",
+"that",
+"a",
+"an",
+"in",
+"on",
+"for",
+"with",
+"at",
+"by",
+"from",
+"as",
+"are",
+"was",
+"were",
+"be",
+"been",
+"has",
+"have",
+"had",
+"it",
+"its",
+"their",
+"them",
+"they",
+"you",
+"your"
 ];
 let words1 = text1
 .trim()
@@ -39,27 +72,60 @@ let words2 = text2
 .trim()
 .split(/\s+/)
 .filter(word => !ignoreWords.includes(word));
-    let common = 0;
-    for(let i=0;i<words1.length;i++)
+let common = 0;
+
+for(let i = 0; i < words1.length; i++)
+{
+    if(words2.includes(words1[i]))
     {
-        if(words2.includes(words1[i]))
-        {
-            common++;
-        }
+        common++;
     }
-let similarity =
-(common / Math.max(words1.length , 1)) * 100;
-    document.getElementById("result")
-    .innerHTML =
-    "Similarity: " +
-    similarity.toFixed(0) +
-    "%";
 }
 
+let similarity = 0;
+
+if(words1.length > 0)
+{
+    similarity = (common / words1.length) * 100;
+}
+let level = "";
+
+if(similarity >= 75)
+{
+    level = "HIGH SIMILARITY";
+}
+else if(similarity >= 40)
+{
+    level = "MODERATE SIMILARITY";
+}
+else
+{
+    level = "LOW SIMILARITY";
+}
+
+document.getElementById("result").innerHTML =
+"Similarity: " + similarity.toFixed(0) + "%";
+document.getElementById("report").innerHTML =
+"<h3>PLAGIARISM REPORT</h3>" +
+
+"<b>Risk Level:</b> " + level +
+
+"<br><br>" +
+
+"<b>Matched Keywords:</b> " + common +
+
+"<br><br>" +
+
+"<b>Assessment:</b><br>" +
+
+(similarity >= 75
+? "Most of the assignment content appears similar. Manual review recommended."
+: similarity >= 40
+? "Some sections of the assignments appear similar."
+: "Very little similarity detected.");
+}
 </script>
-
 <body>
-
 <div class="container">
 
     <h1>Plagiarism Checker</h1>
@@ -82,9 +148,8 @@ Check Plagiarism
 <div class="result" id="result">
 Similarity: 0%
 </div>
-
-    </div>
-
+<div class="result" id="report"></div>
+ </div>
 </div>
 <script>
 
