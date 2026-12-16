@@ -12,7 +12,6 @@ T maximum(T a, T b)
     {
         return a;
     }
-
     return b;
 }
 class Document
@@ -54,7 +53,6 @@ void loadFile(string filename)
     }
 string line;
 text = "";
-
 while(getline(file, line))
 {
     text += line + " ";
@@ -68,30 +66,23 @@ string getText()
 vector<string> getWords()
 {
     vector<string> words;
-
     stringstream ss(text);
-
     string word;
-
     while(ss >> word)
     {
         words.push_back(word);
     }
-
     return words;
 }
 int wordCount()
 {
     stringstream ss(text);
-
     string word;
     int count = 0;
-
     while (ss >> word)
     {
         count++;
     }
-
     return count;
 }
 static int totalDocuments;
@@ -110,21 +101,26 @@ int Document::totalDocuments = 0;
 class PlagiarismChecker
 {
 public:
-
     double checkSimilarity(int common, int totalWords)
     {
         return (double)common / totalWords * 100;
     }
-
     double checkSimilarity(double common, double totalWords)
     {
         return common / totalWords * 100;
     }
 };
-class StudentDocument : public Document
+class ReportGenerator
 {
 public:
-
+    void generateReport()
+    {
+        cout << "Generating Plagiarism Report..." << endl;
+    }
+};
+class StudentDocument : public Document, public ReportGenerator
+{
+public:
     void displayText() override
     {
         cout << "Student Document: ";
@@ -156,11 +152,9 @@ else
 }
     cout << "Document 1:" << endl;
     doc1.displayText();
-
     cout << "Document 2:" << endl;
     doc2.displayText();
 cout << endl;
-
 cout << "Words in Document 1: "<< doc1.wordCount() << endl;
 cout << "Words in Document 2: "<< doc2.wordCount() << endl;
   vector<string> words1 = doc1.getWords();
@@ -215,6 +209,7 @@ resultFile.close();
      cout << endl;
 cout << "Friend Function Output:" << endl;
 showDocument(doc1);
+doc1.generateReport();
 }
 
 catch(const char* msg)
